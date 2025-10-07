@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Practical 5 - Events & Student Profiles</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f9f9f9;
+      }
+      h1,
+      h2 {
+        text-align: center;
+        color: #333;
+      }
+      .container {
+        width: 80%;
+        margin: auto;
+      }
+      .card {
+        background: white;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 8px;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+      }
+      .card h3 {
+        margin: 0;
+        color: #0073e6;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .profile img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        margin-right: 15px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Portal Page</h1>
+    <div class="container">
+      <!-- Events List -->
+      <h2>Upcoming Events</h2>
+      <div id="events"></div>
+
+      <!-- Student Profiles -->
+      <h2>Student Profiles</h2>
+      <div id="students"></div>
+    </div>
+
+    <script>
+      // ----- Events List using Object Array -----
+      const events = [
+        { title: "Tech Fest", date: "2025-10-10", place: "Auditorium" },
+        { title: "Hackathon", date: "2025-11-05", place: "Computer Lab" },
+        { title: "Cultural Night", date: "2025-12-20", place: "Open Ground" },
+      ];
+
+      let eventHTML = "";
+      events.forEach((event) => {
+        eventHTML += `
+        <div class="card">
+          <h3>${event.title}</h3>
+          <p><b>Date:</b> ${event.date}</p>
+          <p><b>Place:</b> ${event.place}</p>
+        </div>
+      `;
+      });
+      document.getElementById("events").innerHTML = eventHTML;
+
+      // ----- Student Profiles using JSON -----
+      const studentJSON = `
+    [
+      {"name":"Amit Patel","age":20,"course":"Computer Engineering","photo":"pic.png"},
+      {"name":"Naman Sharma","age":21,"course":"Information Technology","photo":"pic.png"},
+      {"name":"Ravi Kumar","age":22,"course":"Electronics","photo":"pic.png"}
+    ]`;
+
+      const students = JSON.parse(studentJSON);
+
+      let studentHTML = "";
+      students.forEach((stu) => {
+        studentHTML += `
+        <div class="card profile">
+          <img src="${stu.photo}" alt="${stu.name}">
+          <div>
+            <h3>${stu.name}</h3>
+            <p><b>Age:</b> ${stu.age}</p>
+            <p><b>Course:</b> ${stu.course}</p>
+          </div>
+        </div>
+      `;
+      });
+      document.getElementById("students").innerHTML = studentHTML;
+    </script>
+  </body>
+</html>
